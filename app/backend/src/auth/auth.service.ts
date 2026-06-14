@@ -20,8 +20,9 @@ export class AuthService {
             email: data.email,
             password: hash,
             name: data.name,
+            loginProvider: "local"
         });
-        return this.generateJwt(user);
+        return user;
     }
 
     async login(data: { email: string; password: string }) {
@@ -33,7 +34,7 @@ export class AuthService {
         if (!valid) {
             throw new UnauthorizedException('Invalid credentials');
         }
-        return this.generateJwt(user);
+        return user;
     }
 
     async validateSocialLogin(profile: { email: string; name: string; provider: string; providerId: string }) {

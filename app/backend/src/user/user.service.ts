@@ -34,7 +34,7 @@ export class UserService {
         return user;
     }
 
-    async create(data: { email: string; password?: string; name?: string }) {
+    async create(data: { email: string; password?: string; name?: string; loginProvider?: string }) {
         return this.prisma.user.create({ data });
     }
 
