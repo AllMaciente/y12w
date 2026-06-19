@@ -25,7 +25,7 @@ export class AuthController {
         @Body(new ZodValidationPipe(authDto.RegisterSchema)) body: authDto.RegisterDto,
         @Res() res: Response
     ) {
-        const user = this.auth.register(body as any);
+        const user = await this.auth.register(body as any);
         return this.handleOAuthLogin(user, res)
     }
 
@@ -35,7 +35,7 @@ export class AuthController {
         @Body(new ZodValidationPipe(authDto.LoginSchema)) body: authDto.LoginDto,
         @Res() res: Response
     ) {
-        const user = this.auth.login(body as any);
+        const user = await this.auth.login(body as any);
         return this.handleOAuthLogin(user, res)
     }
 
