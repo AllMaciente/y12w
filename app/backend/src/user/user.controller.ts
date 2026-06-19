@@ -7,26 +7,26 @@ import { UpdateUserSchema } from './dto/user.dto';
 @ApiTags('user')
 @Controller('user')
 export class UserController {
-    constructor(private user: UserService) { }
+  constructor(private user: UserService) {}
 
-    @Get()
-    @ApiOperation({ summary: 'List all users' })
-    async findAll() {
-        return this.user.findAll();
-    }
+  @Get()
+  @ApiOperation({ summary: 'List all users' })
+  async findAll() {
+    return this.user.findAll();
+  }
 
-    @Get(':id')
-    @ApiOperation({ summary: 'Get a user by ID' })
-    async findById(@Param('id') id: string) {
-        return this.user.findById(Number(id));
-    }
+  @Get(':id')
+  @ApiOperation({ summary: 'Get a user by ID' })
+  async findById(@Param('id') id: string) {
+    return this.user.findById(id);
+  }
 
-    @Patch(':id')
-    @ApiOperation({ summary: 'Update a user' })
-    async update(
-        @Param('id') id: string,
-        @Body(new ZodValidationPipe(UpdateUserSchema)) body: unknown,
-    ) {
-        return this.user.update(Number(id), body as any);
-    }
+  @Patch(':id')
+  @ApiOperation({ summary: 'Update a user' })
+  async update(
+    @Param('id') id: string,
+    @Body(new ZodValidationPipe(UpdateUserSchema)) body: unknown,
+  ) {
+    return this.user.update(id, body as any);
+  }
 }
