@@ -8,11 +8,27 @@ datasource db {
   provider = "postgresql"
 }
 
+enum ToDoProvider {
+  TODOIST
+}
+
 model User {
-  id            String  @id @default(uuid())
-  email         String  @unique
-  name          String?
-  loginProvider String?
-  providerId    String?
-  password      String?
+  id               String            @id @default(uuid())
+  email            String            @unique
+  name             String?
+  loginProvider    String?
+  providerId       String?
+  password         String?
+  todoIntegrations TodoIntegration[]
+}
+
+model TodoIntegration {
+  id           String       @id @default(uuid())
+  userId       String
+  user         User         @relation(fields: [userId], references: [id])
+  providerName ToDoProvider
+  apiKey       String?
+  isActive     Boolean      @default(true)
+
+  @@unique([userId, providerName])
 }
